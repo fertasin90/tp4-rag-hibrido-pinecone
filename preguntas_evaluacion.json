@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "huella_corpus": "580e54a193170fa214a8a49e7e4a934212decaff792f731be844a730f9ed8042",
+  "criterio_relevancia": "Un fragmento es relevante si contiene una explicación o ejemplo que responde directamente al menos una parte de la pregunta. La mera pertenencia al archivo, la mención de una función, las tablas auxiliares y los detalles sobre otros casos no bastan. Etiquetas propuestas mediante revisión del corpus completo, fijadas antes de ejecutar el benchmark de cinco preguntas. Son juicios revisables, no una verdad universal.",
+  "alcance": "Benchmark pequeño de desarrollo: cinco preguntas en español sobre documentos en inglés. La consulta JSON ya se había inspeccionado antes de fijar las etiquetas. No es un conjunto de prueba independiente.",
+  "preguntas": [
+    {
+      "pregunta": "¿Cómo abrir un archivo de texto en UTF-8 y asegurar su cierre usando with?",
+      "fuente_esperada": "archivos.md",
+      "evidencia_a_localizar": "open con encoding y cierre automático mediante with",
+      "fragmentos_relevantes": [
+        {
+          "chunk_id": "248e525b46e7ddce75712ec0adfeffb8b72fb129bf19167572d2b4449b5ab5ca",
+          "justificacion": "Incluye open con encoding UTF-8, with y la explicación del cierre automático."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre json.dump y json.dumps?",
+      "fuente_esperada": "json.md",
+      "evidencia_a_localizar": "serialización a un archivo frente a devolución de un str",
+      "fragmentos_relevantes": [
+        {
+          "chunk_id": "a228627eefde51511532e90e76198029cd3016dfbe592a87da5d1b0ad751c039",
+          "justificacion": "Compara dumps como representación de texto y dump como escritura en archivo."
+        },
+        {
+          "chunk_id": "33bf20e1de055677b01d65028cb83e8348796379b096cfecf2b48a9845db2f37",
+          "justificacion": "Define dump como serialización al objeto archivo fp; aporta una parte directa de la comparación."
+        },
+        {
+          "chunk_id": "860819e85e89c07e1c1b6355988ec7b9d77050d3e61178cf1537829f693b5700",
+          "justificacion": "Define dumps como serialización a str y lo compara con los argumentos de dump."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo capturar ValueError y ZeroDivisionError en una misma cláusula except?",
+      "fuente_esperada": "excepciones.md",
+      "evidencia_a_localizar": "tupla de tipos de excepciones en except",
+      "fragmentos_relevantes": [
+        {
+          "chunk_id": "c2f1ce27cce624a9863faf78b9fc4f58ad22ea884436b33fecb4e591b952e61b",
+          "justificacion": "Explica que except acepta una tupla de tipos; permite aplicar la sintaxis a los dos tipos de la pregunta."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo convertir una cadena con fecha a datetime y qué función hace la conversión inversa?",
+      "fuente_esperada": "fechas.md",
+      "evidencia_a_localizar": "strptime y strftime",
+      "fragmentos_relevantes": [
+        {
+          "chunk_id": "b1465b3b1d134ece5186bfbbbae76c24499afa46b334d0d1c833b790d910f206",
+          "justificacion": "Explica explícitamente ambas direcciones de conversión y sus firmas."
+        },
+        {
+          "chunk_id": "089f8d979c69e259216506adb86fa67cfc5d0bbfcefc51f33a55412ab5c7d699",
+          "justificacion": "Muestra un ejemplo de strptime y su conversión inversa con strftime."
+        },
+        {
+          "chunk_id": "9092ddcf1f4fdc5dc4ee738d90bd76f84c33322c2c3954c6be47867c622e3985",
+          "justificacion": "Muestra conversión con datetime.strptime y formato, y describe strftime; aporta evidencia directa de conversión."
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo guardar mensajes de nivel DEBUG en un archivo UTF-8 con logging.basicConfig?",
+      "fuente_esperada": "logging.md",
+      "evidencia_a_localizar": "filename, encoding y level en basicConfig",
+      "fragmentos_relevantes": [
+        {
+          "chunk_id": "52a0297fef82f8b4430df330289b3138a65656d52192c73467b9aa49d0026d3d",
+          "justificacion": "Incluye el ejemplo completo de basicConfig con filename, encoding UTF-8 y nivel DEBUG."
+        }
+      ]
+    }
+  ]
+}

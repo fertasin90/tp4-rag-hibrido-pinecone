@@ -1,0 +1,269 @@
+{
+  "huella_corpus": "580e54a193170fa214a8a49e7e4a934212decaff792f731be844a730f9ed8042",
+  "k": 5,
+  "pesos": {
+    "bm25": 0.4,
+    "semantico": 0.6
+  },
+  "resumen": {
+    "precision_at_5_media": 0.36,
+    "recall_at_5_media": 1.0
+  },
+  "consultas": [
+    {
+      "pregunta": "¿Cómo abrir un archivo de texto en UTF-8 y asegurar su cierre usando with?",
+      "aciertos": 1,
+      "relevantes_totales": 1,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "segundos": 1.649854300001607,
+      "ids_relevantes_no_recuperados": [],
+      "resultados": [
+        {
+          "posicion": 1,
+          "source": "archivos.md",
+          "source_url": "https://docs.python.org/3.12/tutorial/inputoutput.html#reading-and-writing-files",
+          "chunk_id": "248e525b46e7ddce75712ec0adfeffb8b72fb129bf19167572d2b4449b5ab5ca",
+          "extracto": "## 7.2. Reading and Writing Files  \nopen() returns a file object, and is most commonly used with\ntwo positional arguments and one keyword argument:\nopen(filename, mode, encoding=None)  \n```text\n>>> f = open('workfile', 'w', encoding=\"utf-8\")\n\n```  \nThe first argument is a string containing the filename.  The second argument is\nanother string containing a few characters describing the way in which the file\nwill be used.  mode can be 'r' when the file will only be read, 'w'\nfor only writing (an existing file with the same name will be erased), and\n'a' opens the file for appending; any data writt",
+          "relevante": true
+        },
+        {
+          "posicion": 2,
+          "source": "fechas.md",
+          "source_url": "https://docs.python.org/3.12/library/datetime.html#strftime-and-strptime-behavior",
+          "chunk_id": "3625837ea73fa18b69017f620ccdba3d4a5d446e8edd2c490c8e63f1f84c6a3b",
+          "extracto": "|  \n%p\n|  \nLocale’s equivalent of either\nAM or PM.\n|\nAM, PM (en_US);\nam, pm (de_DE)  \n|  \n(1),\n(3)  \n|  \n%M\n|  \nMinute as a zero-padded\ndecimal number.\n|  \n00, 01, …, 59\n|  \n(9)  \n|  \n%S\n|  \nSecond as a zero-padded\ndecimal number.\n|  \n00, 01, …, 59\n|  \n(4),\n(9)  \n|  \n%f\n|  \nMicrosecond as a decimal\nnumber, zero-padded to 6\ndigits.\n|  \n000000, 000001, …,\n999999\n|  \n(5)  \n|  \n%z\n|  \nUTC offset in the form\n±HHMM[SS[.ffffff]] (empty\nstring if the object is\nnaive).\n|  \n(empty), +0000,\n-0400, +1030,\n+063415,\n-030712.345216\n|  \n(6)  \n|  \n%Z\n|  \nTime zone name (empty string\nif the object is naive).\n| ",
+          "relevante": false
+        },
+        {
+          "posicion": 3,
+          "source": "archivos.md",
+          "source_url": "https://docs.python.org/3.12/tutorial/inputoutput.html#reading-and-writing-files",
+          "chunk_id": "45f20204c25875b1b6bf66cf3f34ffcf806bbf9abde4f3b6cb69fde6c961c8a7",
+          "extracto": "```  \nOther types of objects need to be converted – either to a string (in text mode)\nor a bytes object (in binary mode) – before writing them:  \n```text\n>>> value = ('the answer', 42)\n>>> s = str(value)  # convert the tuple to string\n>>> f.write(s)\n18\n\n```  \nf.tell() returns an integer giving the file object’s current position in the file\nrepresented as number of bytes from the beginning of the file when in binary mode and\nan opaque number when in text mode.  \nTo change the file object’s position, use f.seek(offset, whence).  The position is computed\nfrom adding offset to a reference point; t",
+          "relevante": false
+        },
+        {
+          "posicion": 4,
+          "source": "archivos.md",
+          "source_url": "https://docs.python.org/3.12/tutorial/inputoutput.html#reading-and-writing-files",
+          "chunk_id": "b34bdb442a831ea8debb7ef4f992b7fe3edd522ac49005aed806315a14f1426f",
+          "extracto": "### 7.2.1. Methods of File Objects  \nThe rest of the examples in this section will assume that a file object called\nf has already been created.  \nTo read a file’s contents, call f.read(size), which reads some quantity of\ndata and returns it as a string (in text mode) or bytes object (in binary mode).\nsize is an optional numeric argument.  When size is omitted or negative, the\nentire contents of the file will be read and returned; it’s your problem if the\nfile is twice as large as your machine’s memory. Otherwise, at most size\ncharacters (in text mode) or size bytes (in binary mode) are read an",
+          "relevante": false
+        },
+        {
+          "posicion": 5,
+          "source": "fechas.md",
+          "source_url": "https://docs.python.org/3.12/library/datetime.html#strftime-and-strptime-behavior",
+          "chunk_id": "1349a854768bd0806f6a1406c015173d8d70c81fc179ec80e8ba23586f43bb42",
+          "extracto": "```  \nThe following is a list of all the format codes that the 1989 C standard\nrequires, and these work on all platforms with a standard C implementation.  \n|  \nDirective\n|  \nMeaning\n|  \nExample\n|  \nNotes  \n|  \n%a\n|  \nWeekday as locale’s\nabbreviated name.\n|\nSun, Mon, …, Sat\n(en_US);\nSo, Mo, …, Sa\n(de_DE)  \n|  \n(1)  \n|  \n%A\n|  \nWeekday as locale’s full name.\n|\nSunday, Monday, …,\nSaturday (en_US);\nSonntag, Montag, …,\nSamstag (de_DE)  \n|  \n(1)  \n|  \n%w\n|  \nWeekday as a decimal number,\nwhere 0 is Sunday and 6 is\nSaturday.\n|  \n0, 1, …, 6\n|  \n|  \n%d\n|  \nDay of the month as a\nzero-padded decimal numb",
+          "relevante": false
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre json.dump y json.dumps?",
+      "aciertos": 3,
+      "relevantes_totales": 3,
+      "precision_at_k": 0.6,
+      "recall_at_k": 1.0,
+      "segundos": 1.2734639000009338,
+      "ids_relevantes_no_recuperados": [],
+      "resultados": [
+        {
+          "posicion": 1,
+          "source": "archivos.md",
+          "source_url": "https://docs.python.org/3.12/tutorial/inputoutput.html#reading-and-writing-files",
+          "chunk_id": "a228627eefde51511532e90e76198029cd3016dfbe592a87da5d1b0ad751c039",
+          "extracto": "### 7.2.2. Saving structured data with json  \nStrings can easily be written to and read from a file.  Numbers take a bit more\neffort, since the read() method only returns strings, which will have to\nbe passed to a function like int(), which takes a string like '123'\nand returns its numeric value 123.  When you want to save more complex data\ntypes like nested lists and dictionaries, parsing and serializing by hand\nbecomes complicated.  \nRather than having users constantly writing and debugging code to save\ncomplicated data types to files, Python allows you to use the popular data\ninterchange fo",
+          "relevante": true
+        },
+        {
+          "posicion": 2,
+          "source": "json.md",
+          "source_url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+          "chunk_id": "860819e85e89c07e1c1b6355988ec7b9d77050d3e61178cf1537829f693b5700",
+          "extracto": "specify (',', ':') to eliminate whitespace.  \n-  \ndefault (callable | None) – A function that is called for objects that can’t otherwise be serialized.\nIt should return a JSON encodable version of the object\nor raise a TypeError.\nIf None (the default), TypeError is raised.  \n-  \nsort_keys (bool) – If True, dictionaries will be outputted sorted by key.\nDefault False.  \nChanged in version 3.2: Allow strings for indent in addition to integers.  \nChanged in version 3.4: Use (',', ': ') as default if indent is not None.  \nChanged in version 3.6: All optional parameters are now keyword-only.  \njson.",
+          "relevante": true
+        },
+        {
+          "posicion": 3,
+          "source": "json.md",
+          "source_url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+          "chunk_id": "33bf20e1de055677b01d65028cb83e8348796379b096cfecf2b48a9845db2f37",
+          "extracto": "## Basic Usage  \njson.dump(obj, fp, *, skipkeys=False, ensure_ascii=True, check_circular=True, allow_nan=True, cls=None, indent=None, separators=None, default=None, sort_keys=False, **kw)  \nSerialize obj as a JSON formatted stream to fp (a .write()-supporting\nfile-like object) using this Python-to-JSON conversion table.  \nNote  \nUnlike pickle and marshal, JSON is not a framed protocol,\nso trying to serialize multiple objects with repeated calls to\ndump() using the same fp will result in an invalid JSON file.  \nParameters:  \n-  \nobj (object) – The Python object to be serialized.  \n-  \nfp (file-",
+          "relevante": true
+        },
+        {
+          "posicion": 4,
+          "source": "json.md",
+          "source_url": "https://docs.python.org/3.12/library/json.html#basic-usage",
+          "chunk_id": "c2b75180cd1263f9300b805f59b6342ec853c41fc89e41077fd45870e9354efd",
+          "extracto": "If object_hook is also set, object_pairs_hook takes priority.\nDefault None.  \n-  \nparse_float (callable | None) – If set, a function that is called with\nthe string of every JSON float to be decoded.\nIf None (the default), it is equivalent to float(num_str).\nThis can be used to parse JSON floats into custom datatypes,\nfor example decimal.Decimal.  \n-  \nparse_int (callable | None) – If set, a function that is called with\nthe string of every JSON int to be decoded.\nIf None (the default), it is equivalent to int(num_str).\nThis can be used to parse JSON integers into custom datatypes,\nfor example f",
+          "relevante": false
+        },
+        {
+          "posicion": 5,
+          "source": "logging.md",
+          "source_url": "https://docs.python.org/3.12/howto/logging.html#basic-logging-tutorial",
+          "chunk_id": "317036ba16278a5bf97cd7a2a1de9cb9fe0c21ba68df35a5cff024c18ff34286",
+          "extracto": "### A simple example  \nA very simple example is:  \n```text\nimport logging\nlogging.warning('Watch out!')  # will print a message to the console\nlogging.info('I told you so')  # will not print anything\n\n```  \nIf you type these lines into a script and run it, you’ll see:  \n```text\nWARNING:root:Watch out!\n\n```  \nprinted out on the console. The INFO message doesn’t appear because the\ndefault level is WARNING. The printed message includes the indication of the\nlevel and the description of the event provided in the logging call, i.e.\n‘Watch out!’. The actual output can be formatted quite flexibly if ",
+          "relevante": false
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo capturar ValueError y ZeroDivisionError en una misma cláusula except?",
+      "aciertos": 1,
+      "relevantes_totales": 1,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "segundos": 0.8752986999970744,
+      "ids_relevantes_no_recuperados": [],
+      "resultados": [
+        {
+          "posicion": 1,
+          "source": "excepciones.md",
+          "source_url": "https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions",
+          "chunk_id": "b0979eb88870a961ee66f9640298ce3a67c7e102aebe05986c506b75de31905e",
+          "extracto": "```  \nThe try … except statement has an optional else\nclause, which, when present, must follow all except clauses.  It is useful\nfor code that must be executed if the try clause does not raise an exception.\nFor example:  \n```text\nfor arg in sys.argv[1:]:\ntry:\nf = open(arg, 'r')\nexcept OSError:\nprint('cannot open', arg)\nelse:\nprint(arg, 'has', len(f.readlines()), 'lines')\nf.close()\n\n```  \nThe use of the else clause is better than adding additional code to\nthe try clause because it avoids accidentally catching an exception\nthat wasn’t raised by the code being protected by the try …\nexcept statem",
+          "relevante": false
+        },
+        {
+          "posicion": 2,
+          "source": "excepciones.md",
+          "source_url": "https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions",
+          "chunk_id": "a092c0c6926bc01442c1590ff8e13ba3fa451b47a828594455c0d32fbca7f468",
+          "extracto": "class C(B):\npass\n\nclass D(C):\npass\n\nfor cls in [B, C, D]:\ntry:\nraise cls()\nexcept D:\nprint(\"D\")\nexcept C:\nprint(\"C\")\nexcept B:\nprint(\"B\")\n\n```  \nNote that if the except clauses were reversed (with except B first), it\nwould have printed B, B, B — the first matching except clause is triggered.  \nWhen an exception occurs, it may have associated values, also known as the\nexception’s arguments. The presence and types of the arguments depend on the\nexception type.  \nThe except clause may specify a variable after the exception name.  The\nvariable is bound to the exception instance which typically has",
+          "relevante": false
+        },
+        {
+          "posicion": 3,
+          "source": "excepciones.md",
+          "source_url": "https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions",
+          "chunk_id": "c2f1ce27cce624a9863faf78b9fc4f58ad22ea884436b33fecb4e591b952e61b",
+          "extracto": "## 8.3. Handling Exceptions  \nIt is possible to write programs that handle selected exceptions. Look at the\nfollowing example, which asks the user for input until a valid integer has been\nentered, but allows the user to interrupt the program (using Control-C or\nwhatever the operating system supports); note that a user-generated interruption\nis signalled by raising the KeyboardInterrupt exception.  \n```text\n>>> while True:\n...     try:\n...         x = int(input(\"Please enter a number: \"))\n...         break\n...     except ValueError:\n...         print(\"Oops!  That was no valid number.  Try again",
+          "relevante": true
+        },
+        {
+          "posicion": 4,
+          "source": "logging.md",
+          "source_url": "https://docs.python.org/3.12/howto/logging.html#basic-logging-tutorial",
+          "chunk_id": "6e82dfa3228a669feb844234f6517483c0f111c49e72305cd9ba86461888e359",
+          "extracto": "### Changing the format of displayed messages  \nTo change the format which is used to display messages, you need to\nspecify the format you want to use:  \n```text\nimport logging\nlogging.basicConfig(format='%(levelname)s:%(message)s', level=logging.DEBUG)\nlogging.debug('This message should appear on the console')\nlogging.info('So should this')\nlogging.warning('And this, too')\n\n```  \nwhich would print:  \n```text\nDEBUG:This message should appear on the console\nINFO:So should this\nWARNING:And this, too\n\n```  \nNotice that the ‘root’ which appeared in earlier examples has disappeared. For\na full set ",
+          "relevante": false
+        },
+        {
+          "posicion": 5,
+          "source": "fechas.md",
+          "source_url": "https://docs.python.org/3.12/library/datetime.html#strftime-and-strptime-behavior",
+          "chunk_id": "5f57f447dc4d634151ad6f5ee52c12920e7874ffcdb9de6349eb0c66c6551867",
+          "extracto": "```  \nexcept when the format includes sub-second components or time zone offset\ninformation, which are supported in datetime.strptime but are discarded by\ntime.strptime.  \nFor time objects, the format codes for year, month, and day should not\nbe used, as time objects have no such values. If they’re used anyway,\n1900 is substituted for the year, and 1 for the month and day.  \nFor date objects, the format codes for hours, minutes, seconds, and\nmicroseconds should not be used, as date objects have no such\nvalues. If they’re used anyway, 0 is substituted for them.  \nFor the same reason, handling o",
+          "relevante": false
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo convertir una cadena con fecha a datetime y qué función hace la conversión inversa?",
+      "aciertos": 3,
+      "relevantes_totales": 3,
+      "precision_at_k": 0.6,
+      "recall_at_k": 1.0,
+      "segundos": 0.5296283999996376,
+      "ids_relevantes_no_recuperados": [],
+      "resultados": [
+        {
+          "posicion": 1,
+          "source": "fechas.md",
+          "source_url": "https://docs.python.org/3.12/library/datetime.html#strftime-and-strptime-behavior",
+          "chunk_id": "9092ddcf1f4fdc5dc4ee738d90bd76f84c33322c2c3954c6be47867c622e3985",
+          "extracto": "### Technical Detail  \nBroadly speaking, d.strftime(fmt) acts like the time module’s\ntime.strftime(fmt, d.timetuple()) although not all objects support a\ntimetuple() method.  \nFor the datetime.strptime() class method, the default value is\n1900-01-01T00:00:00.000: any components not specified in the format string\nwill be pulled from the default value.  \nNote  \nWhen used to parse partial dates lacking a year, strptime()\nwill raise when encountering February 29 because its default year of 1900 is\nnot a leap year.  Always add a default leap year to partial date strings\nbefore parsing.  \n```text\n>>",
+          "relevante": true
+        },
+        {
+          "posicion": 2,
+          "source": "fechas.md",
+          "source_url": "https://docs.python.org/3.12/library/datetime.html#strftime-and-strptime-behavior",
+          "chunk_id": "b1465b3b1d134ece5186bfbbbae76c24499afa46b334d0d1c833b790d910f206",
+          "extracto": "## strftime() and strptime() Behavior  \ndate, datetime, and time objects all support a\nstrftime(format) method, to create a string representing the time under the\ncontrol of an explicit format string.  \nConversely, the datetime.strptime() class method creates a\ndatetime object from a string representing a date and time and a\ncorresponding format string.  \nThe table below provides a high-level comparison of strftime()\nversus strptime():  \n|\n|  \nstrftime\n|  \nstrptime  \n|  \nUsage\n|  \nConvert object to a string according to a given format\n|  \nParse a string into a datetime object given a correspon",
+          "relevante": true
+        },
+        {
+          "posicion": 3,
+          "source": "fechas.md",
+          "source_url": "https://docs.python.org/3.12/library/datetime.html#strftime-and-strptime-behavior",
+          "chunk_id": "089f8d979c69e259216506adb86fa67cfc5d0bbfcefc51f33a55412ab5c7d699",
+          "extracto": "### strftime() and strptime() Format Codes  \nThese methods accept format codes that can be used to parse and format dates:  \n```text\n>>> datetime.strptime('31/01/22 23:59:59.999999',\n...                   '%d/%m/%y %H:%M:%S.%f')\ndatetime.datetime(2022, 1, 31, 23, 59, 59, 999999)\n>>> _.strftime('%a %d %b %Y, %I:%M%p')\n'Mon 31 Jan 2022, 11:59PM'",
+          "relevante": true
+        },
+        {
+          "posicion": 4,
+          "source": "fechas.md",
+          "source_url": "https://docs.python.org/3.12/library/datetime.html#strftime-and-strptime-behavior",
+          "chunk_id": "5f57f447dc4d634151ad6f5ee52c12920e7874ffcdb9de6349eb0c66c6551867",
+          "extracto": "```  \nexcept when the format includes sub-second components or time zone offset\ninformation, which are supported in datetime.strptime but are discarded by\ntime.strptime.  \nFor time objects, the format codes for year, month, and day should not\nbe used, as time objects have no such values. If they’re used anyway,\n1900 is substituted for the year, and 1 for the month and day.  \nFor date objects, the format codes for hours, minutes, seconds, and\nmicroseconds should not be used, as date objects have no such\nvalues. If they’re used anyway, 0 is substituted for them.  \nFor the same reason, handling o",
+          "relevante": false
+        },
+        {
+          "posicion": 5,
+          "source": "logging.md",
+          "source_url": "https://docs.python.org/3.12/howto/logging.html#basic-logging-tutorial",
+          "chunk_id": "e7ab27866192929cbd17759270401de660bfefb9d6cee89fe0701ab06dd5928b",
+          "extracto": "### Displaying the date/time in messages  \nTo display the date and time of an event, you would place ‘%(asctime)s’ in\nyour format string:  \n```text\nimport logging\nlogging.basicConfig(format='%(asctime)s %(message)s')\nlogging.warning('is when this event was logged.')\n\n```  \nwhich should print something like this:  \n```text\n2010-12-12 11:41:42,612 is when this event was logged.\n\n```  \nThe default format for date/time display (shown above) is like ISO8601 or\nRFC 3339. If you need more control over the formatting of the date/time, provide\na datefmt argument to basicConfig, as in this example:  \n``",
+          "relevante": false
+        }
+      ]
+    },
+    {
+      "pregunta": "¿Cómo guardar mensajes de nivel DEBUG en un archivo UTF-8 con logging.basicConfig?",
+      "aciertos": 1,
+      "relevantes_totales": 1,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "segundos": 0.5097175000009884,
+      "ids_relevantes_no_recuperados": [],
+      "resultados": [
+        {
+          "posicion": 1,
+          "source": "logging.md",
+          "source_url": "https://docs.python.org/3.12/howto/logging.html#basic-logging-tutorial",
+          "chunk_id": "52a0297fef82f8b4430df330289b3138a65656d52192c73467b9aa49d0026d3d",
+          "extracto": "### Logging to a file  \nA very common situation is that of recording logging events in a file, so let’s\nlook at that next. Be sure to try the following in a newly started Python\ninterpreter, and don’t just continue from the session described above:  \n```text\nimport logging\nlogger = logging.getLogger(__name__)\nlogging.basicConfig(filename='example.log', encoding='utf-8', level=logging.DEBUG)\nlogger.debug('This message should go to the log file')\nlogger.info('So should this')\nlogger.warning('And this, too')\nlogger.error('And non-ASCII stuff, too, like Øresund and Malmö')\n\n```  \nChanged in versio",
+          "relevante": true
+        },
+        {
+          "posicion": 2,
+          "source": "logging.md",
+          "source_url": "https://docs.python.org/3.12/howto/logging.html#basic-logging-tutorial",
+          "chunk_id": "6e82dfa3228a669feb844234f6517483c0f111c49e72305cd9ba86461888e359",
+          "extracto": "### Changing the format of displayed messages  \nTo change the format which is used to display messages, you need to\nspecify the format you want to use:  \n```text\nimport logging\nlogging.basicConfig(format='%(levelname)s:%(message)s', level=logging.DEBUG)\nlogging.debug('This message should appear on the console')\nlogging.info('So should this')\nlogging.warning('And this, too')\n\n```  \nwhich would print:  \n```text\nDEBUG:This message should appear on the console\nINFO:So should this\nWARNING:And this, too\n\n```  \nNotice that the ‘root’ which appeared in earlier examples has disappeared. For\na full set ",
+          "relevante": false
+        },
+        {
+          "posicion": 3,
+          "source": "logging.md",
+          "source_url": "https://docs.python.org/3.12/howto/logging.html#basic-logging-tutorial",
+          "chunk_id": "317036ba16278a5bf97cd7a2a1de9cb9fe0c21ba68df35a5cff024c18ff34286",
+          "extracto": "### A simple example  \nA very simple example is:  \n```text\nimport logging\nlogging.warning('Watch out!')  # will print a message to the console\nlogging.info('I told you so')  # will not print anything\n\n```  \nIf you type these lines into a script and run it, you’ll see:  \n```text\nWARNING:root:Watch out!\n\n```  \nprinted out on the console. The INFO message doesn’t appear because the\ndefault level is WARNING. The printed message includes the indication of the\nlevel and the description of the event provided in the logging call, i.e.\n‘Watch out!’. The actual output can be formatted quite flexibly if ",
+          "relevante": false
+        },
+        {
+          "posicion": 4,
+          "source": "logging.md",
+          "source_url": "https://docs.python.org/3.12/howto/logging.html#basic-logging-tutorial",
+          "chunk_id": "15a261099a473a355e1fecbd99d95ae059b3a439936935e375eae53d063b968a",
+          "extracto": "### Logging variable data  \nTo log variable data, use a format string for the event description message and\nappend the variable data as arguments. For example:  \n```text\nimport logging\nlogging.warning('%s before you %s', 'Look', 'leap!')\n\n```  \nwill display:  \n```text\nWARNING:root:Look before you leap!\n\n```  \nAs you can see, merging of variable data into the event description message\nuses the old, %-style of string formatting. This is for backwards\ncompatibility: the logging package pre-dates newer formatting options such as\nstr.format() and string.Template. These newer formatting\noptions are ",
+          "relevante": false
+        },
+        {
+          "posicion": 5,
+          "source": "logging.md",
+          "source_url": "https://docs.python.org/3.12/howto/logging.html#basic-logging-tutorial",
+          "chunk_id": "e7ab27866192929cbd17759270401de660bfefb9d6cee89fe0701ab06dd5928b",
+          "extracto": "### Displaying the date/time in messages  \nTo display the date and time of an event, you would place ‘%(asctime)s’ in\nyour format string:  \n```text\nimport logging\nlogging.basicConfig(format='%(asctime)s %(message)s')\nlogging.warning('is when this event was logged.')\n\n```  \nwhich should print something like this:  \n```text\n2010-12-12 11:41:42,612 is when this event was logged.\n\n```  \nThe default format for date/time display (shown above) is like ISO8601 or\nRFC 3339. If you need more control over the formatting of the date/time, provide\na datefmt argument to basicConfig, as in this example:  \n``",
+          "relevante": false
+        }
+      ]
+    }
+  ]
+}
